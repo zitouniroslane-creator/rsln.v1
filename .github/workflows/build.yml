@@ -1,0 +1,29 @@
+name: Build rsln.V1 Firmware
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Installer PlatformIO
+        run: pip install platformio
+
+      - name: Compiler le firmware
+        run: pio run
+
+      - name: Exporter le .bin
+        uses: actions/upload-artifact@v4
+        with:
+          name: rsln_V1_firmware
+          path: .pio/build/rsln_v1_tembed_std/firmware.bin
